@@ -15,10 +15,12 @@ Route::get('/tentang-pkl', function () {
 })->name('tentang-pkl');
 
 Route::get('/hitung/{a}/{b}', function ($a, $b) {
-    return "Penjumlahan: " . ($a + $b) . "<br>" .
-           "Pengurangan: " . ($a - $b) . "<br>" .
-           "Perkalian: " . ($a * $b);
-})->name('hitung')->whereNumber('a')->whereNumber('b');
+    $tambah = $a + $b;
+    $kurang = $a - $b;
+    $kali = $a * $b;
+    $bagi = $b != 0 ? $a / $b : 'Tidak bisa dibagi 0';
+    return "<h1>Hitung $a dan $b</h1><p>Penjumlahan: $a + $b = $tambah<br>Pengurangan: $a - $b = $kurang<br>Perkalian: $a x $b = $kali<br>Pembagian: $a : $b = $bagi</p>";
+})->where(['a' => '[0-9]+', 'b' => '[0-9]+'])->name('hitung');
 
 Route::get('/salam/{nama?}', function ($nama = 'Tamu') {
     return "Halo, $nama";
